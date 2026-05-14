@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termo de Antecipação – AETRPTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Variables ── */
+  :root {
+    --navy: #0f1b2d;
+    --navy-mid: #1a2d46;
+    --navy-light: #243d5c;
+    --gold: #c9a84c;
+    --gold-light: #e4c97a;
+    --cream: #faf8f4;
+    --text-dark: #1a1a1a;
+    --text-mid: #444;
+    --border: #d4cfc8;
+    --doc-blue: #1a3a6b;
+    --doc-blue-light: #2a5298;
+    --input-bg: #1e3048;
+    --input-border: #2e4d72;
+    --input-focus: #c9a84c;
+    --sidebar-w: 380px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--navy);
+    color: #e8e0d4;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar (Form) ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--navy-mid);
+    border-right: 1px solid var(--navy-light);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 10;
+  }
+
+  .sidebar-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--navy-light);
+    background: var(--navy);
+  }
+
+  .sidebar-header .org {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-header h1 {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f0ece4;
+    line-height: 1.3;
+  }
+
+  .form-body {
+    padding: 24px 28px;
+    flex: 1;
+  }
+
+  .field-group {
+    margin-bottom: 20px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 7px;
+  }
+
+  .field-group input,
+  .field-group select {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    color: #f0ece4;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+
+  .field-group input::placeholder { color: #4a6a8a; }
+
+  .valor-extenso {
+    margin-top: 8px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    min-height: 34px;
+    transition: all 0.2s;
+  }
+
+  .valor-extenso.empty { color: #4a6a8a; font-style: italic; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--navy-light);
+    margin: 22px 0;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4a6a8a;
+    margin-bottom: 16px;
+  }
+
+  .sidebar-footer {
+    padding: 20px 28px 28px;
+    border-top: 1px solid var(--navy-light);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    background: transparent;
+    color: #8aadcc;
+    border: 1px solid var(--navy-light);
+  }
+  .btn-secondary:hover { background: var(--navy-light); color: #e8e0d4; }
+
+  /* ── Main content (preview) ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 40px 80px;
+    background: #0d1824;
+    background-image: radial-gradient(ellipse at 60% 0%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  .preview-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #3a5a7a;
+    margin-bottom: 20px;
+    align-self: flex-start;
+  }
+
+  /* ── Document ── */
+  .doc-wrap {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .doc {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11.5px;
+    color: var(--text-dark);
+    padding: 44px 50px;
+    line-height: 1.55;
+  }
+
+  /* Document header */
+  .doc-title-box {
+    background: var(--doc-blue);
+    color: white;
+    text-align: center;
+    padding: 14px 20px 10px;
+    margin: -44px -50px 0;
+  }
+
+  .doc-title-box h2 {
+    font-family: 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+  }
+
+  .doc-title-box .subtitle {
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 400;
+    color: #c8d8f0;
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  .doc-section {
+    margin-top: 22px;
+  }
+
+  .doc-section-head {
+    background: var(--doc-blue);
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 6px 0;
+    margin-bottom: 0;
+  }
+
+  /* Tables */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #8a9ab0;
+  }
+
+  .doc-table td {
+    border: 1px solid #8a9ab0;
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+
+  .doc-table .td-label {
+    font-weight: 700;
+    width: 180px;
+    font-size: 11px;
+    background: #f4f6fa;
+  }
+
+  .doc-table .td-val {
+    color: var(--doc-blue);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .doc-table .td-val.large {
+    font-size: 14px;
+    color: #1a5fc2;
+  }
+
+  /* Clausulas */
+  .clausulas {
+    border: 1px solid #8a9ab0;
+    padding: 14px 16px;
+    font-size: 11px;
+    text-align: justify;
+  }
+
+  .clausulas p {
+    margin-bottom: 10px;
+  }
+
+  .clausulas p:last-child { margin-bottom: 0; }
+
+  .clausulas strong { font-weight: 700; }
+
+  /* Assinaturas */
+  .assinaturas {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .ass-box {
+    flex: 1;
+    border: 1px solid #8a9ab0;
+    padding: 14px;
+    text-align: center;
+    font-size: 10.5px;
+  }
+
+  .ass-box .ass-name {
+    font-weight: 700;
+    font-size: 11.5px;
+    margin-top: 6px;
+  }
+
+  .ass-box .ass-role {
+    color: #555;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .ass-line {
+    border-bottom: 1px solid #333;
+    margin: 36px 8px 8px;
+  }
+
+  /* Doc footer */
+  .doc-date-center {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .doc-footer-note {
+    text-align: center;
+    font-size: 9.5px;
+    color: #666;
+    margin-top: 14px;
+    font-style: italic;
+  }
+
+  /* ── Print styles ── */
+  @media print {
+    body { display: block; background: white; }
+    .sidebar { display: none !important; }
+    .main {
+      margin-left: 0 !important;
+      padding: 0 !important;
+      background: white !important;
+      display: block;
+    }
+    .preview-label { display: none !important; }
+    .doc-wrap {
+      max-width: 100%;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .doc {
+      padding: 28px 36px;
+      font-size: 11px;
+    }
+    .doc-title-box {
+      margin: -28px -36px 0;
+    }
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+  }
+
+  /* Responsivo */
+  @media (max-width: 860px) {
+    :root { --sidebar-w: 100%; }
+    body { flex-direction: column; }
+    .sidebar { position: relative; width: 100%; min-width: 0; }
+    .main { margin-left: 0; padding: 28px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="org">AETRPTS</div>
+    <h1>Termo de Antecipação<br>de Valores</h1>
+  </div>
+
+  <div class="form-body">
+
+    <div class="section-label">Dados da Antecipação</div>
+
+    <div class="field-group">
+      <label>Valor (R$)</label>
+      <input type="number" id="valor" placeholder="0,00" min="0" step="0.01" oninput="atualizarDoc()">
+      <div class="valor-extenso empty" id="valorExtenso">O valor por extenso aparecerá aqui</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Dados do Beneficiário</div>
+
+    <div class="field-group">
+      <label>Nome / Razão Social</label>
+      <input type="text" id="nome" placeholder="Nome ou Razão Social" oninput="atualizarDoc()">
+    </div>
+
+    <div class="field-group">
+      <label>CPF / CNPJ</label>
+      <input type="text" id="cpfcnpj" placeholder="00.000.000/0000-00" oninput="mascararDoc(this); atualizarDoc()">
+    </div>
+
+    <div class="field-group">
+      <label>Data do Documento</label>
+      <input type="date" id="data" oninput="atualizarDoc()">
+    </div>
+
+    <div class="field-group">
+      <label>Linha / Serviço</label>
+      <input type="text" id="linha" placeholder="Ex: SOINHO" oninput="atualizarDoc()">
+    </div>
+
+    <div class="field-group">
+      <label>E-mail</label>
+      <input type="email" id="email" placeholder="email@exemplo.com" oninput="atualizarDoc()">
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Responsável da Associação</div>
+
+    <div class="field-group">
+      <label>Nome do Responsável</label>
+      <input type="text" id="responsavel" placeholder="Ex: Cesar Barroso" oninput="atualizarDoc()">
+    </div>
+
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="btn btn-primary" onclick="imprimir()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimir / Salvar PDF
+    </button>
+    <button class="btn btn-secondary" onclick="limparForm()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6M8 6V4h8v2"/></svg>
+      Limpar Formulário
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════ PREVIEW ══════════════════ -->
+<main class="main">
+  <div class="preview-label">▸ Pré-visualização do documento</div>
+
+  <div class="doc-wrap">
+    <div class="doc">
+
+      <!-- Cabeçalho -->
+      <div class="doc-title-box">
+        <h2>TERMO DE ANTECIPAÇÃO DE VALORES E AUTORIZAÇÃO DE DESCONTO</h2>
+        <div class="subtitle">ASSOCIAÇÃO DOS TRANSPORTADORES RURAIS DE TERESINA</div>
+      </div>
+
+      <!-- Dados da antecipação -->
+      <div class="doc-section">
+        <div class="doc-section-head">DADOS DA ANTECIPAÇÃO</div>
+        <table class="doc-table">
+          <tr>
+            <td class="td-label">VALOR DA ANTECIPAÇÃO:</td>
+            <td class="td-val large" id="doc-valor">R$ —</td>
+          </tr>
+          <tr>
+            <td class="td-label">VALOR POR EXTENSO:</td>
+            <td class="td-val" id="doc-extenso">—</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Termos e condições -->
+      <div class="doc-section">
+        <div class="doc-section-head">TERMOS E CONDIÇÕES</div>
+        <div class="clausulas">
+          <p>Pelo presente instrumento particular, o BENEFICIÁRIO abaixo qualificado solicita a antecipação do valor supra citado, referente aos créditos de transporte/serviços prestados.</p>
+          <p><strong>CLÁUSULA PRIMEIRA:</strong> O BENEFICIÁRIO autoriza, de forma irrevogável e irretratável, a ASSOCIAÇÃO DOS TRANSPORTADORES RURAIS DE TERESINA a realizar o desconto integral do valor antecipado diretamente no PRÓXIMO REPASSE financeiro a que o beneficiário tiver direito.</p>
+          <p><strong>CLÁUSULA SEGUNDA:</strong> Caso o repasse subsequente não seja suficiente para quitar o valor total antecipado, o saldo remanescente será descontado nos repasses sucessivos até a liquidação total da dívida.</p>
+          <p><strong>CLÁUSULA TERCEIRA:</strong> A antecipação aqui firmada não gera direitos a novas antecipações futuras, tratando-se de caráter excepcional.</p>
+        </div>
+      </div>
+
+      <!-- Dados do beneficiário -->
+      <div class="doc-section">
+        <div class="doc-section-head">DADOS DO BENEFICIÁRIO</div>
+        <table class="doc-table">
+          <tr>
+            <td class="td-label">NOME / RAZÃO SOCIAL:</td>
+            <td class="td-val" id="doc-nome">—</td>
+          </tr>
+          <tr>
+            <td class="td-label">CPF / CNPJ:</td>
+            <td class="td-val" id="doc-cpf" style="width:200px">—</td>
+            <td class="td-label" style="width:55px">DATA:</td>
+            <td class="td-val" id="doc-data">—</td>
+          </tr>
+          <tr>
+            <td class="td-label">LINHA / SERVIÇO:</td>
+            <td class="td-val" id="doc-linha">—</td>
+          </tr>
+          <tr>
+            <td class="td-label">E-MAIL:</td>
+            <td class="td-val" id="doc-email">—</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Assinaturas -->
+      <div class="doc-section">
+        <div class="doc-section-head">ASSINATURAS</div>
+        <div class="assinaturas">
+          <div class="ass-box">
+            <div class="ass-line"></div>
+            <div class="ass-name" id="doc-beneficiario-ass">BENEFICIÁRIO</div>
+            <div class="ass-role" id="doc-nome-ass">—</div>
+          </div>
+          <div class="ass-box">
+            <div class="ass-line"></div>
+            <div class="ass-name">AETRPTS – Responsável Autorizado</div>
+            <div class="ass-role" id="doc-responsavel-ass">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-date-center" id="doc-data-ext">—</div>
+      <div class="doc-footer-note">Documento gerado pela AETRPT | Este termo tem validade jurídica após assinatura das partes.</div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+// ── Conversão de número para extenso (PT-BR) ──
+const unidades = ['','UM','DOIS','TRÊS','QUATRO','CINCO','SEIS','SETE','OITO','NOVE','DEZ','ONZE','DOZE','TREZE','QUATORZE','QUINZE','DEZESSEIS','DEZESSETE','DEZOITO','DEZENOVE'];
+const dezenas  = ['','','VINTE','TRINTA','QUARENTA','CINQUENTA','SESSENTA','SETENTA','OITENTA','NOVENTA'];
+const centenas = ['','CENTO','DUZENTOS','TREZENTOS','QUATROCENTOS','QUINHENTOS','SEISCENTOS','SETECENTOS','OITOCENTOS','NOVECENTOS'];
+
+function centenasPorExtenso(n) {
+  if (n === 0) return '';
+  if (n === 100) return 'CEM';
+  let s = '';
+  const c = Math.floor(n / 100);
+  const r = n % 100;
+  if (c > 0) s += centenas[c];
+  if (c > 0 && r > 0) s += ' E ';
+  if (r > 0 && r < 20) s += unidades[r];
+  else if (r >= 20) {
+    s += dezenas[Math.floor(r / 10)];
+    if (r % 10 > 0) s += ' E ' + unidades[r % 10];
+  }
+  return s;
+}
+
+function numeroParaExtenso(valor) {
+  if (isNaN(valor) || valor === '' || valor === null) return '';
+  valor = Math.round(parseFloat(valor) * 100) / 100;
+  if (valor === 0) return 'ZERO REAIS';
+
+  const inteiro   = Math.floor(valor);
+  const centavos  = Math.round((valor - inteiro) * 100);
+
+  let partes = [];
+
+  const bilhoes = Math.floor(inteiro / 1_000_000_000);
+  const milhoes = Math.floor((inteiro % 1_000_000_000) / 1_000_000);
+  const milhares = Math.floor((inteiro % 1_000_000) / 1_000);
+  const resto    = inteiro % 1_000;
+
+  if (bilhoes > 0) partes.push(centenasPorExtenso(bilhoes) + (bilhoes === 1 ? ' BILHÃO' : ' BILHÕES'));
+  if (milhoes > 0) partes.push(centenasPorExtenso(milhoes) + (milhoes === 1 ? ' MILHÃO' : ' MILHÕES'));
+  if (milhares > 0) {
+    if (milhares === 1) partes.push('MIL');
+    else partes.push(centenasPorExtenso(milhares) + ' MIL');
+  }
+  if (resto > 0) partes.push(centenasPorExtenso(resto));
+
+  let textoInteiro = partes.join(' E ');
+  let resultado = textoInteiro + (inteiro === 1 ? ' REAL' : ' REAIS');
+
+  if (centavos > 0) {
+    resultado += ' E ' + centenasPorExtenso(centavos) + (centavos === 1 ? ' CENTAVO' : ' CENTAVOS');
+  }
+
+  return resultado;
+}
+
+// ── Formatar moeda ──
+function formatarMoeda(v) {
+  if (!v && v !== 0) return 'R$ —';
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+}
+
+// ── Formatar data longa ──
+function formatarDataLonga(str) {
+  if (!str) return '—';
+  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const [y, m, d] = str.split('-').map(Number);
+  return `${d} de ${meses[m-1]} de ${y}`;
+}
+
+function formatarDataCurta(str) {
+  if (!str) return '—';
+  const [y, m, d] = str.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+// ── Atualizar documento ──
+function atualizarDoc() {
+  const valor      = document.getElementById('valor').value;
+  const nome       = document.getElementById('nome').value.trim();
+  const cpf        = document.getElementById('cpfcnpj').value.trim();
+  const data       = document.getElementById('data').value;
+  const linha      = document.getElementById('linha').value.trim();
+  const email      = document.getElementById('email').value.trim();
+  const resp       = document.getElementById('responsavel').value.trim();
+
+  // Valor numérico
+  const vNum = valor !== '' ? parseFloat(valor) : null;
+  document.getElementById('doc-valor').textContent   = vNum !== null ? formatarMoeda(vNum) : 'R$ —';
+
+  // Extenso
+  const ext = vNum !== null ? numeroParaExtenso(vNum) : '';
+  document.getElementById('doc-extenso').textContent = ext || '—';
+
+  const elExt = document.getElementById('valorExtenso');
+  if (ext) {
+    elExt.textContent = ext;
+    elExt.classList.remove('empty');
+  } else {
+    elExt.textContent = 'O valor por extenso aparecerá aqui';
+    elExt.classList.add('empty');
+  }
+
+  // Campos
+  document.getElementById('doc-nome').textContent    = nome   || '—';
+  document.getElementById('doc-nome-ass').textContent = nome  || '—';
+  document.getElementById('doc-cpf').textContent     = cpf    || '—';
+  document.getElementById('doc-linha').textContent   = linha  || '—';
+  document.getElementById('doc-email').textContent   = email  || '—';
+  document.getElementById('doc-data').textContent    = formatarDataCurta(data);
+  document.getElementById('doc-data-ext').textContent = data ? formatarDataLonga(data) : '—';
+  document.getElementById('doc-responsavel-ass').textContent = resp || '—';
+}
+
+// ── Máscara CPF/CNPJ ──
+function mascararDoc(input) {
+  let v = input.value.replace(/\D/g,'');
+  if (v.length <= 11) {
+    v = v.replace(/(\d{3})(\d)/,'$1.$2')
+         .replace(/(\d{3})(\d)/,'$1.$2')
+         .replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  } else {
+    v = v.replace(/^(\d{2})(\d)/,'$1.$2')
+         .replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3')
+         .replace(/\.(\d{3})(\d)/,'.$1/$2')
+         .replace(/(\d{4})(\d)/,'$1-$2');
+  }
+  input.value = v;
+}
+
+// ── Imprimir ──
+function imprimir() { window.print(); }
+
+// ── Limpar ──
+function limparForm() {
+  ['valor','nome','cpfcnpj','data','linha','email','responsavel'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  atualizarDoc();
+}
+
+// Init com data de hoje
+document.getElementById('data').value = new Date().toISOString().split('T')[0];
+atualizarDoc();
+</script>
+</body>
+</html>
